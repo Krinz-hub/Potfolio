@@ -1,0 +1,219 @@
+dialog.arcade {
+  position: fixed;
+  margin: auto;
+  width: min(92vw, 800px, max(320px, 108dvh));
+  max-width: 96vw;
+  max-height: 98dvh;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0 10px;
+  color: #211b16;
+  overflow: auto;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.arcade::backdrop {
+  background: rgba(13, 12, 19, 0.76);
+  backdrop-filter: blur(9px);
+}
+.cabinet {
+  container-type: inline-size;
+  background: linear-gradient(135deg, #fff4de 0%, #f2ddc6 44%, #dfc6aa 100%);
+  border-radius: clamp(20px, 4vw, 44px);
+  padding: 1.5% 4% 2.3%;
+  box-shadow:
+    inset 2px 3px 5px #fffef3,
+    inset -3px -5px 6px #845b3844,
+    0 3px 0 #866954,
+    0 9px 0 #ac9079;
+}
+.arcade-top,
+.game-keys,
+.instructions,
+.arcade-top button,
+.game-keys button {
+  display: flex;
+  align-items: center;
+}
+.arcade-top {
+  gap: 2cqw;
+  padding: 0 0 1.5cqw;
+}
+.arcade-top .brand {
+  color: #8d7058;
+  font-size: clamp(20px, 4.6cqw, 34px);
+  font-weight: 1000;
+  letter-spacing: -0.08em;
+  text-shadow: 1px 1px #fff9;
+}
+.indicator {
+  width: 1.6cqw;
+  min-width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffa96;
+  border: 1px solid #fe9f24;
+  box-shadow:
+    0 0 7px 2px #ffa832,
+    inset 0 0 4px #ff9022;
+}
+.mode,
+.instructions {
+  font: 700 clamp(12px, 2.2cqw, 17px) / 1.4 var(--mono);
+}
+.mode {
+  margin-right: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.arcade-top button {
+  width: clamp(38px, 6.5cqw, 48px);
+  aspect-ratio: 1;
+  justify-content: center;
+  font-size: clamp(17px, 3.5cqw, 25px);
+  border-radius: 50%;
+}
+.arcade-top button:enabled:hover {
+  background: #0001;
+}
+.arcade-top button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.monitor {
+  padding: 1.5cqw;
+  background: #1d1818;
+  box-shadow:
+    0 -3px 2px #755d48,
+    0 3px 1px #fff9,
+    inset 0 0 6px #000;
+  border-radius: 3.5cqw;
+}
+.monitor canvas {
+  display: block;
+  border-radius: 2.2cqw;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  touch-action: none;
+  outline-offset: 3px;
+  cursor: crosshair;
+}
+.monitor canvas:focus-visible {
+  outline: 1px solid #849fff;
+}
+.game-keys {
+  gap: 2cqw;
+  margin: 3.5cqw 1cqw 0;
+  touch-action: none;
+}
+.game-keys button {
+  justify-content: center;
+  width: 20%;
+  height: clamp(48px, 10cqw, 70px);
+  border-radius: 2cqw;
+  font-size: clamp(20px, 5cqw, 34px);
+  font-weight: 900;
+  background: linear-gradient(#364dff, #142cda);
+  color: white;
+  --rim: #142292;
+  box-shadow:
+    inset 1px 2px 3px #fff6,
+    0 5px 0 var(--rim),
+    0 3px 0 4px #3e302c,
+    0 7px 5px #20100077;
+  transition:
+    transform 0.075s,
+    box-shadow 0.075s;
+  touch-action: none;
+}
+.game-keys svg {
+  stroke-width: 3;
+}
+.game-keys button.fire {
+  width: 31%;
+  text-transform: uppercase;
+  color: #25160f;
+  font-size: clamp(16px, 4.3cqw, 30px);
+  background: linear-gradient(#ffa434, #fd6a08);
+  --rim: #b94400;
+}
+.game-keys button:is(:active, [data-held="true"]) {
+  transform: translateY(4px);
+  box-shadow:
+    inset 1px 2px 4px #0003,
+    0 1px 0 var(--rim),
+    0 -1px 0 4px #3e302c;
+}
+.vents {
+  margin: auto;
+  width: 14%;
+}
+.vents i {
+  display: block;
+  border-radius: 30px;
+  height: 1cqw;
+  background: #755440;
+  box-shadow:
+    inset 0 2px 2px #0008,
+    0 2px 0 #fff8;
+  margin: 1cqw 0;
+}
+.instructions {
+  justify-content: center;
+  margin-top: max(4cqw, 17px);
+  color: #57402f;
+  font-weight: 500;
+  text-align: center;
+}
+.instructions span:last-child {
+  display: none;
+}
+.game-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (pointer: coarse), (max-width: 510px) {
+  .instructions span:first-child {
+    display: none;
+  }
+  .instructions span:last-child {
+    display: block;
+  }
+}
+@media (max-height: 520px) {
+  .instructions {
+    display: none;
+  }
+  .arcade-top button {
+    width: 32px;
+  }
+  .game-keys button {
+    height: 36px;
+  }
+  dialog.arcade {
+    width: min(94vw, 112dvh);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcade[open] {
+    animation: focus-console 0.32s cubic-bezier(0.2, 0.85, 0.26, 1) both;
+  }
+  @keyframes focus-console {
+    from {
+      transform: translate(var(--launch-x, 0), var(--launch-y, 0)) scale(0.48)
+        rotate(8deg);
+      opacity: 0.2;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

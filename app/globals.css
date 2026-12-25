@@ -1,37 +1,180 @@
-/* ==========================================================================
-   DEV KANSAKAR PORTFOLIO — GLOBAL STYLES & FOUNDATIONS
-   Design System: Hand-Drawn Authentic Sketchbook
-   ========================================================================== */
-
-@import "./hand-drawn.css";
-
-/* Global Focus Outline for Accessibility */
+:root {
+  --ink: #11100f;
+  --blue: #142be7;
+  --orange: #ff7600;
+  --paper: #f8f5ef;
+  --rule: #bcb8b0;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-snap-type: y mandatory;
+  overflow-x: clip;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 16px/1.45 "Inter Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    transform 0.2s;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+}
+a,
+nav,
+.heading,
+.project-links {
+  display: flex;
+  align-items: center;
+}
+svg {
+  width: 1.13em;
+  height: 1.13em;
+  flex-shrink: 0;
+  stroke-width: 2.25;
+}
+a {
+  gap: 0.23em;
+  width: fit-content;
+}
+a:hover {
+  color: var(--blue);
+}
 :focus-visible {
-  outline: 3px dashed var(--accent-pen);
+  outline: 3px solid #275bf9;
+  outline-offset: 5px;
+}
+.wrap {
+  max-width: 1510px;
+  width: 92%;
+  margin: auto;
+  container-type: inline-size;
+}
+.console {
+  width: 54%;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 0;
+  right: -3%;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.console canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.console canvas:not([data-ready]),
+.console canvas[data-ready] + .poster {
+  visibility: hidden;
+}
+.shadow {
+  position: absolute;
+  bottom: 4%;
+  left: 14%;
+  width: 76%;
+  height: 8%;
+  background:
+    radial-gradient(ellipse at 60% 50%, #4b2c1860, transparent 54%),
+    radial-gradient(ellipse, #6037184a, transparent 71%);
+  filter: blur(1cqw);
+  transform: rotate(2deg);
+}
+.key {
+  display: block;
+  position: absolute;
+  top: 59%;
+  height: 23%;
+  width: 26%;
+  pointer-events: none;
+  overflow: visible;
+}
+.key:focus-visible {
+  outline: none;
+}
+.hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 13%;
+  pointer-events: auto;
+  transform: rotate(13deg) skew(2deg);
+}
+.key:focus-visible .hit {
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.build {
+  left: 21%;
+}
+.play {
+  left: 48%;
+  top: 65%;
 }
 
-/* Selection Color: Soft Post-It Yellow */
-::selection {
-  background-color: var(--postit-yellow);
-  color: var(--fg-pencil);
+.section {
+  padding: 2.1cqw 0 6cqw;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 2.7cqw;
+}
+h2 {
+  font-size: clamp(30px, 3.45cqw, 54px);
+  font-weight: 790;
+  letter-spacing: -0.062em;
+  line-height: 1.1;
+}
+.heading a {
+  font-weight: 650;
+  font-size: clamp(16px, 1.53cqw, 24px);
+  letter-spacing: -0.04em;
+}
+h3 {
+  font-weight: 740;
+  letter-spacing: -0.055em;
+  font-size: clamp(25px, 2.65cqw, 42px);
+  line-height: 1.14;
 }
 
-/* Clean Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+dialog {
+  padding: 0;
+  border: none;
+  background: #101010;
+  color: white;
+  width: min(94%, 1050px);
+  border-radius: 14px;
 }
-
-::-webkit-scrollbar-track {
-  background: var(--bg-paper);
+dialog::backdrop {
+  background: #0a0807cc;
 }
-
-::-webkit-scrollbar-thumb {
-  background: var(--muted-paper);
-  border: 2px solid var(--border-pencil);
-  border-radius: var(--radius-wobbly-pill);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-marker);
+body:has(dialog[open]) {
+  overflow: hidden;
 }
