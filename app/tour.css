@@ -638,8 +638,11 @@ aside h3,
   }
   #prints .heading,
   #video-wall .heading {
-    width: 132%;
-    left: -16%;
+    /* Keep the carousel arrows outside the shared orbit. */
+    width: min(calc(100vw - 16px), calc(var(--rig) * 0.67 + 148px));
+    left: 50%;
+    top: 8%;
+    transform: translate(-50%, -50%);
   }
 }
 @media (max-width: 760px) {
@@ -864,7 +867,7 @@ aside h3,
   font: 650 clamp(12px, 0.94vw, 16px) / 1 var(--mono);
   letter-spacing: -0.035em;
   --rx: min(calc(var(--rig) * 0.29), 19.2vw);
-  --ry: calc(var(--rig) * 0.123);
+  --ry: calc(var(--rig) * 0.15);
   animation: circle-stage 40s linear infinite;
 }
 @keyframes circle-stage {
@@ -877,6 +880,8 @@ aside h3,
   --x: cos(var(--angle));
   --z: sin(var(--angle));
   position: absolute;
+  top: 0;
+  left: 0;
   transform: translate(
       calc(var(--rx) * var(--x)),
       calc(var(--ry) * var(--z))
@@ -1037,69 +1042,15 @@ aside h3,
   background: #ff8146;
   color: #18100c;
 }
-/* Smaller orbital paths above and below the media leave the controls clear. */
-.tour:is([data-stop="gallery"], [data-stop="videos"], [data-stop="play"])
-  .skill-orbit {
-  --rx: calc(var(--rig) * 0.055);
-  --ry: calc(var(--rig) * 0.012);
-  --side: min(calc(var(--rig) * 0.18), 15vw);
-  --rise: calc(var(--rig) * 0.14 + 13px);
-  top: calc(var(--middle) - var(--rig) * 0.09);
-  animation-duration: 17s;
-}
-.skill-orbit span {
-  left: var(--side, 0px);
-  top: calc(-1 * var(--rise, 0px));
-}
-.skill-orbit span:is(:first-child, :nth-child(4)) {
-  left: calc(-1 * var(--side, 0px));
-}
-.skill-orbit span:nth-child(n + 3) {
-  top: var(--rise, 0px);
-}
-.tour:has(
-    #video-wall .tiles:is([data-tall="1"], [data-tall="3"])
-  )[data-stop="videos"]
-  .skill-orbit {
-  --rise: calc(var(--rig) * 0.164 + 14px);
-}
-.tour[data-stop="play"] .skill-orbit {
-  --side: min(calc(var(--rig) * 0.246), 18.6vw);
-  --rise: calc(var(--rig) * 0.092);
-  --rx: calc(var(--rig) * 0.018);
-  --ry: calc(var(--rig) * 0.042);
-}
-.tour[data-stop="play"] .skill-orbit .symbol {
-  border-radius: 0.4em;
-}
-.tour[data-stop="play"] .skill-orbit svg {
-  color: #f67235;
-}
-.tour[data-stop="play"] .skill-orbit button:is(:hover, :active) svg {
-  color: inherit;
-}
 @media (max-aspect-ratio: 6/5) {
   .skill-orbit {
+    top: calc(var(--middle) - var(--rig) * 0.105);
     --rx: min(calc(var(--rig) * 0.32), 33vw);
+    --ry: calc(var(--rig) * 0.182);
     font-size: clamp(11px, 2.35vw, 13px);
   }
-  .tour:is([data-stop="gallery"], [data-stop="videos"]) .skill-orbit {
-    --side: min(calc(var(--rig) * 0.21), 22vw);
-    --rx: calc(var(--rig) * 0.035);
-    --rise: calc(var(--rig) * 0.148 + 17px);
-    top: calc(var(--middle) - var(--rig) * 0.114);
-  }
-  .tour:has(
-      #video-wall .tiles:is([data-tall="1"], [data-tall="3"])
-    )[data-stop="videos"]
-    .skill-orbit {
-    --rise: calc(var(--rig) * 0.186 + 17px);
-  }
-  .tour[data-stop="play"] .skill-orbit {
-    --side: min(calc(var(--rig) * 0.31), 33vw);
-  }
   .skill-orbit em {
-    max-width: 8em;
+    max-width: min(8em, 21vw);
   }
 }
 @media (max-height: 530px) and (orientation: landscape) {
